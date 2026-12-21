@@ -11,7 +11,7 @@ func pc(demandShort, demandLong, memAvail, disk float64, state string) Reading {
 	return Reading{Machine: "pc", OS: "windows", Processors: 24, Reserved: 8, Capacity: 16, ShortSeconds: 60, LongSeconds: 600,
 		BusyShort: min(demandShort, 16), WaitingShort: max(0, demandShort-16), DemandShort: min(demandShort, 16),
 		BusyLong: min(demandLong, 16), WaitingLong: max(0, demandLong-16), DemandLong: min(demandLong, 16),
-		MemTotalGB: 64, MemAvailGB: memAvail, WorkMemGB: 64 - memAvail - 10, DiskPath: `C:\Users\you`, DiskFreeGB: disk,
+		MemTotalGB: 64, MemAvailGB: memAvail, WorkMemGB: 64 - memAvail - 10, DiskPath: `C:\Users\user`, DiskFreeGB: disk,
 		Presence: Presence{State: state}}
 }
 

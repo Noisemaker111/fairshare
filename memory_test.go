@@ -158,7 +158,7 @@ func pcOfThatEvening(t *testing.T) (Reading, learned, *looks) {
 		known.add(at, stretch{Kind: "thread", Repo: "t3code", Minutes: 1, Cores: 1, MemGB: gb}, l.s)
 	}
 	thread := func(pid uint32, repo, tree string) procNode {
-		l.where[pid] = [2]string{`C:\Users\you\.t3\worktrees\` + repo + `\` + tree, ""}
+		l.where[pid] = [2]string{`C:\Users\user\.t3\worktrees\` + repo + `\` + tree, ""}
 		return procNode{pid: pid, parent: 1, created: uint64(pid), name: "claude.exe"}
 	}
 	a, b := thread(201, "appforgutters", "uploads"), thread(202, "appforgutters", "invoices")
@@ -347,13 +347,13 @@ func pcOfThatNight() Reading {
 	r.Reserved, r.Capacity = 2, 22
 	for _, w := range []LiveWork{
 		{Repo: "owl-go", What: "t3-rust-port-machinery", MemGB: 0.76, ExpectMemGB: 2.41, MemSwing: 1.16, MemMost: 18.52},
-		{Repo: "you", MemGB: 3.51, ExpectMemGB: 3.81, MemSwing: 1.94, MemMost: 7.9},
+		{Repo: "home", MemGB: 3.51, ExpectMemGB: 3.81, MemSwing: 1.94, MemMost: 7.9},
 		{Repo: "manager", MemGB: 0.86, ExpectMemGB: 1.42, MemSwing: 1.11, MemMost: 9.78},
 		{Repo: "owl-go", What: "claude-tests-off-jons-desktop", MemGB: 0.57, ExpectMemGB: 1.35, MemSwing: 1.09, MemMost: 8.19},
 		{Repo: "fairshare", MemGB: 0.53, ExpectMemGB: 0.94, MemSwing: 0.3, MemMost: 3.47},
 		{Repo: "appforgutters", MemGB: 0.58, ExpectMemGB: 1.33, MemSwing: 1.32, MemMost: 4.09},
 		{Repo: "jgengine", MemGB: 1.63, ExpectMemGB: 1.53, MemSwing: 0.61, MemMost: 3.44},
-		{Repo: "you", MemGB: 0.46, ExpectMemGB: 0.68, MemSwing: 0.66, MemMost: 4.62},
+		{Repo: "home", MemGB: 0.46, ExpectMemGB: 0.68, MemSwing: 0.66, MemMost: 4.62},
 		{Repo: "scratch", MemGB: 0.08, ExpectMemGB: 0.09, MemSwing: 0.12, MemMost: 0.22},
 	} {
 		w.Kind = "thread"

@@ -36,7 +36,7 @@ func TestWorkIsCountedToTheSecondItEnded(t *testing.T) {
 
 	// A process that ends while its work goes on adds what it used and nothing else.
 	l = newLooks()
-	l.where[200] = [2]string{`C:\Users\you\.t3\worktrees\owl-go\port-engine`, ""}
+	l.where[200] = [2]string{`C:\Users\user\.t3\worktrees\owl-go\port-engine`, ""}
 	claude := procNode{pid: 200, parent: 100, created: 20, name: "claude.exe"}
 	rustc := procNode{pid: 600, parent: 200, created: 60, name: "rustc.exe", cores: 5, memGB: 1}
 	l.look(claude, rustc)

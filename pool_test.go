@@ -30,7 +30,7 @@ func TestTheMachineWithTheMostRoomTakesIt(t *testing.T) {
 }
 
 func TestAMachineIsOpenOnlyToWorkItCanDo(t *testing.T) {
-	pc := member{Name: "pc", OS: "windows", Can: []string{"gpu", "deploy"}, Repos: map[string]string{"owl-go": `C:\Users\you\owl-go`}}
+	pc := member{Name: "pc", OS: "windows", Can: []string{"gpu", "deploy"}, Repos: map[string]string{"owl-go": `C:\Users\user\owl-go`}}
 	host := member{Name: "t3-host-2", OS: "linux", Via: []string{"boat", "ssh", "bx_1"}, Work: "/home/user/work"}
 	bare := member{Name: "vps", OS: "linux", Via: []string{"ssh", "vps"}}
 	cases := []struct {
@@ -113,7 +113,7 @@ func TestPlanHoursDecideAWake(t *testing.T) {
 // already wait in the line for is shut to the launch that arrives now.
 func TestWorkAsksForAMachineByWhatItHoldsNotItsName(t *testing.T) {
 	pcEnv, hostEnv := "3be418ad", "a1488a4f"
-	pc := member{Name: "my-pc", OS: "windows", Extra: map[string]string{"env": pcEnv}}
+	pc := member{Name: "home-pc", OS: "windows", Extra: map[string]string{"env": pcEnv}}
 	host := member{Name: "t3-host", OS: "linux", Via: []string{"boat"}, Extra: map[string]string{"env": hostEnv, "project.appforgutters": "mcp:049a"}}
 	bare := member{Name: "blade", OS: "linux", Via: []string{"mesh", "exec", "blade"}}
 	cases := []struct {
@@ -127,7 +127,7 @@ func TestWorkAsksForAMachineByWhatItHoldsNotItsName(t *testing.T) {
 		{"a machine that holds nothing", bare, work{Where: map[string]string{"env": hostEnv}}, false},
 		{"work that asks for none goes anywhere", bare, work{}, true},
 		{"this machine is `pc` in the line whatever it is called in the pool", pc, work{Shut: []string{"pc"}}, false},
-		{"and is not shut by its pool name", pc, work{Shut: []string{"my-pc"}}, true},
+		{"and is not shut by its pool name", pc, work{Shut: []string{"home-pc"}}, true},
 		{"a host is its own name in the line", host, work{Shut: []string{"t3-host"}}, false},
 	}
 	for _, c := range cases {
@@ -136,7 +136,7 @@ func TestWorkAsksForAMachineByWhatItHoldsNotItsName(t *testing.T) {
 		}
 	}
 	p := poolFile{Members: []member{pc, host, bare}}
-	if m, ok := p.byLine("pc"); !ok || m.Name != "my-pc" {
+	if m, ok := p.byLine("pc"); !ok || m.Name != "home-pc" {
 		t.Errorf("the line's pc is %+v", m)
 	}
 	if m, ok := p.byLine("t3-host"); !ok || m.Name != "t3-host" {
@@ -152,7 +152,7 @@ func TestWorkAsksForAMachineByWhatItHoldsNotItsName(t *testing.T) {
 // launches already wait for it.
 func TestALaunchWaitsForTheMachinesOpenToIt(t *testing.T) {
 	p := poolFile{Members: []member{
-		{Name: "my-pc", OS: "windows"},
+		{Name: "home-pc", OS: "windows"},
 		{Name: "full", OS: "linux", Via: []string{"x"}},
 		{Name: "no-folder", OS: "linux", Via: []string{"x"}},
 		{Name: "asleep", OS: "linux", Via: []string{"x"}, Wake: []string{"wake"}},
@@ -238,7 +238,7 @@ func TestThePoolFollowsTheMesh(t *testing.T) {
 }
 
 func TestAnErrandIsOneWordEveryCarrierPasses(t *testing.T) {
-	e := errand{Argv: []string{"bash", "-c", `bun install && echo "it's $HOME" > 'out file'`}, Dir: `C:\Users\you\owl go`, Commit: "abc123", Login: true}
+	e := errand{Argv: []string{"bash", "-c", `bun install && echo "it's $HOME" > 'out file'`}, Dir: `C:\Users\user\owl go`, Commit: "abc123", Login: true}
 	word := e.word()
 	if strings.Trim(word, "0123456789abcdef") != "" {
 		t.Fatalf("the word holds more than hex: %q", word)

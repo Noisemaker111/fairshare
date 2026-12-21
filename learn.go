@@ -132,7 +132,7 @@ var shaLike = regexp.MustCompile(`\b([0-9a-f]{7,40}|[0-9]{5,})\b`)
 // mark of the rest, so two long commands that differ only near the end are still two commands.
 //
 // Why: on Windows a command starts with its program's whole path. The first hundred characters
-// of `C:\Users\...\python.exe C:\Users\...\Temp\...\burn.py 2 12` held no word of what was run,
+// of `C:\Users\<user>\...\python.exe C:\Users\<user>\...\Temp\...\burn.py 2 12` held no word of what was run,
 // so every python command of a repo was one command (2026-11-11).
 func runName(argv []string) string {
 	program := func(path string) string {

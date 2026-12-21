@@ -77,7 +77,7 @@ func TestWorkFollowsADetachedJobBackToItsThread(t *testing.T) {
 	l.where[700] = [2]string{"/home/user/.t3/worktrees/appforgutters/.land-batch-agent-uploads-offline/packages/backend", ""}
 	batch := procNode{pid: 700, parent: 1, created: 70, name: "convex-local-backend", cores: 5}
 	// Work in a worktree no thread here owns is a job of that repo.
-	l.where[800] = [2]string{`C:\Users\you\.t3\worktrees\owl-go\port-engine\target`, ""}
+	l.where[800] = [2]string{`C:\Users\user\.t3\worktrees\owl-go\port-engine\target`, ""}
 	loose := procNode{pid: 800, parent: 1, created: 80, name: "cargo.exe", cores: 20}
 	// And a process that works nowhere is nobody's, and is asked once.
 	l.where[900] = [2]string{"/home/user", ""}
@@ -105,7 +105,7 @@ func TestWorkFollowsADetachedJobBackToItsThread(t *testing.T) {
 
 func TestARunIsItsOwnWorkAndNotItsThreads(t *testing.T) {
 	l := newLooks()
-	l.where[200] = [2]string{`C:\Users\you\.t3\worktrees\owl-go\port-engine`, ""}
+	l.where[200] = [2]string{`C:\Users\user\.t3\worktrees\owl-go\port-engine`, ""}
 	l.marks = []runMark{{PID: 400, Repo: "Owl-Go", What: "cargo test"}, {PID: 999, Repo: "gone", What: "its process is not in the look"}}
 	claude := procNode{pid: 200, parent: 100, created: 20, name: "claude.exe"}
 	shell := procNode{pid: 300, parent: 200, created: 30, name: "bash.exe"}
@@ -184,7 +184,7 @@ func TestOpenWorkIsExpectedToUseWhatItAndWorkLikeItWasMeasuredUsing(t *testing.T
 		known.add(at, stretch{Kind: "thread", Repo: "owl-go", Minutes: 1, Cores: 2, MemGB: 6}, l.s)
 		known.add(at, stretch{Kind: "thread", Repo: "owl-go", Minutes: 1, Cores: 6, MemGB: 6}, l.s)
 	}
-	l.where[200] = [2]string{`C:\Users\you\.t3\worktrees\owl-go\port-engine`, ""}
+	l.where[200] = [2]string{`C:\Users\user\.t3\worktrees\owl-go\port-engine`, ""}
 	claude := procNode{pid: 200, parent: 100, created: 20, name: "claude.exe", memGB: 0.3}
 	l.look(claude)
 	// Just started and reading its brief: it uses nothing, and is expected to use what Owl threads do.
@@ -241,11 +241,11 @@ func TestWorkFoundLongAfterItBeganCountsAsWhatItUsedSinceThen(t *testing.T) {
 
 func TestRepoOfNamesTheRepoASessionWorksIn(t *testing.T) {
 	for dir, want := range map[string]string{
-		`C:\Users\you\.t3\worktrees\appforgutters\claude-upload-fix`:    "appforgutters",
-		`C:\Users\you\.t3\worktrees\owl-go\port-computer`:               "owl-go",
-		`C:\Users\you\work\owl-go\.claude\worktrees\port-engine-abc123`: "owl-go",
-		`C:\Users\you\work\AppForGutters`:                               "appforgutters",
-		`C:\Users\you\work\fairshare\`:                                  "fairshare",
+		`C:\Users\user\.t3\worktrees\appforgutters\claude-upload-fix`:    "appforgutters",
+		`C:\Users\user\.t3\worktrees\owl-go\port-computer`:               "owl-go",
+		`C:\Users\user\work\owl-go\.claude\worktrees\port-engine-abc123`: "owl-go",
+		`C:\Users\user\work\AppForGutters`:                               "appforgutters",
+		`C:\Users\user\work\fairshare\`:                                  "fairshare",
 		`/home/user/.t3/worktrees/fairshare/claude-priority-room`:         "fairshare",
 		`C:\`: "",
 		``:    "",
@@ -256,8 +256,8 @@ func TestRepoOfNamesTheRepoASessionWorksIn(t *testing.T) {
 	}
 	for dir, want := range map[string][2]string{
 		`/home/user/.t3/worktrees/fairshare/claude-priority-room/scripts`: {"fairshare", "claude-priority-room"},
-		`C:\Users\you\work\owl-go\.claude\worktrees\port-engine-abc123`: {"owl-go", "port-engine-abc123"},
-		`C:\Users\you\work\owl-go`:                                      {"", ""},
+		`C:\Users\user\work\owl-go\.claude\worktrees\port-engine-abc123`: {"owl-go", "port-engine-abc123"},
+		`C:\Users\user\work\owl-go`:                                      {"", ""},
 		`/home/user/.t3/worktrees/fairshare`:                              {"", ""},
 	} {
 		if repo, tree := worktreeOf(dir); repo != want[0] || tree != want[1] {
